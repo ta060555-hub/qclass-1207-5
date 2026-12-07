@@ -12,11 +12,9 @@
 :root {
   --chalk: #fffdf0;
   --green: #263b35;
-  --green-light: #354b42;
   --muted: #c8d0c3;
   --yellow: #f5e5a8;
   --pink: #f3c9c9;
-  --blue: #c9dce8;
 }
 
 body {
@@ -30,7 +28,7 @@ body {
     radial-gradient(ellipse at 80% 70%, rgba(255,255,255,.025), transparent 40%);
 }
 
-button, input { font-family: inherit; }
+button { font-family: inherit; }
 
 .container {
   max-width: 950px;
@@ -40,7 +38,6 @@ button, input { font-family: inherit; }
 header {
   text-align: center;
   margin-bottom: 30px;
-  position: relative;
 }
 
 h1 {
@@ -155,7 +152,7 @@ h2 {
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
   gap: 13px;
 }
 
@@ -165,6 +162,7 @@ h2 {
   padding: 6px;
   position: relative;
   background: rgba(255,255,255,.07);
+  min-width: 0;
 }
 
 .photo-card img {
@@ -177,9 +175,11 @@ h2 {
 
 .photo-number {
   text-align: center;
-  padding: 7px 0 2px;
+  padding: 7px 2px 2px;
   font-size: 12px;
   color: var(--chalk);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .delete-btn {
@@ -271,6 +271,7 @@ h2 {
   cursor: pointer;
   transition: .2s;
   color: var(--chalk);
+  min-width: 0;
 }
 
 .select-card:hover {
@@ -294,8 +295,10 @@ h2 {
 .select-card span {
   display: block;
   text-align: center;
-  padding: 8px 0 3px;
-  font-size: 13px;
+  padding: 8px 2px 3px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
 .secret-box {
@@ -329,8 +332,9 @@ h2 {
 }
 
 .secret-name {
-  font-size: 25px;
+  font-size: 23px;
   margin: 12px 0;
+  overflow-wrap: anywhere;
 }
 
 .secret-note {
@@ -350,6 +354,7 @@ footer {
 @media(max-width:550px) {
   .panel { padding: 15px; }
   .select-grid { grid-template-columns: repeat(3, 1fr); }
+  .photo-grid { grid-template-columns: repeat(3, 1fr); }
 }
 </style>
 </head>
@@ -517,6 +522,7 @@ function addFiles(files) {
 
       students.push({
         id: Date.now() + Math.random(),
+        name: file.name,
         image: event.target.result
       });
 
@@ -528,6 +534,9 @@ function addFiles(files) {
 
       showStudents();
       showSelection();
+
+      document.getElementById("status").textContent =
+        "名單已更新，請重新進行秘密分配。";
 
     };
 
@@ -571,7 +580,7 @@ dropZone.addEventListener("drop", event => {
 });
 
 // =====================================
-// 顯示上傳照片
+// 顯示上傳照片與檔名
 // =====================================
 
 function showStudents() {
@@ -597,14 +606,16 @@ function showStudents() {
 
     const img = document.createElement("img");
     img.src = student.image;
+    img.alt = student.name;
 
     const number = document.createElement("div");
     number.className = "photo-number";
-    number.textContent = "夥伴 " + (index + 1);
+    number.textContent = student.name;
 
     const del = document.createElement("button");
     del.className = "delete-btn";
     del.textContent = "×";
+    del.title = "刪除這張圖片";
 
     del.onclick = function() {
 
@@ -618,6 +629,9 @@ function showStudents() {
 
       showStudents();
       showSelection();
+
+      document.getElementById("status").textContent =
+        "名單已變更，請重新進行秘密分配。";
 
     };
 
@@ -633,7 +647,6 @@ function showStudents() {
 
 // =====================================
 // 隨機分配
-// 使用 Sattolo 洗牌法
 // 每人不會抽到自己，每位小學生
 // 也只會被一位小老師抽中。
 // =====================================
@@ -702,7 +715,7 @@ function showSelection() {
 
   }
 
-  students.forEach((student, index) => {
+  students.forEach(student => {
 
     const card = document.createElement("button");
     card.className = "select-card";
@@ -713,9 +726,10 @@ function showSelection() {
 
     const img = document.createElement("img");
     img.src = student.image;
+    img.alt = student.name;
 
     const label = document.createElement("span");
-    label.textContent = "夥伴 " + (index + 1);
+    label.textContent = student.name;
 
     card.appendChild(img);
     card.appendChild(label);
@@ -757,12 +771,11 @@ function revealSecret() {
   document.getElementById("secretImage").src =
     target.image;
 
-  const targetIndex = students.findIndex(
-    item => item.id === target.id
-  );
+  document.getElementById("secretImage").alt =
+    target.name;
 
   document.getElementById("secretName").textContent =
-    "夥伴 " + (targetIndex + 1);
+    target.name;
 
   secretBox.classList.add("show");
 
