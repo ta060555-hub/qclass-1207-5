@@ -4,103 +4,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小老師小學生｜活動分組</title>
+<title>小老師小學生｜解優雜貨店</title>
 
 <style>
 * { box-sizing: border-box; }
 
 :root {
-  --ink: #514c45;
-  --muted: #928a7e;
-  --pink: #f7dddd;
-  --yellow: #f8edbb;
-  --blue: #dcecf4;
-  --green: #e3edda;
-  --line: #e8dfd2;
+  --chalk: #fffdf0;
+  --green: #263b35;
+  --green-light: #354b42;
+  --muted: #c8d0c3;
+  --yellow: #f5e5a8;
+  --pink: #f3c9c9;
+  --blue: #c9dce8;
 }
 
 body {
   margin: 0;
-  padding: 25px 15px 50px;
-  background: #fff;
-  color: var(--ink);
-  font-family: "Microsoft JhengHei", sans-serif;
+  padding: 25px 15px 45px;
+  background: #263b35;
+  color: var(--chalk);
+  font-family: "Microsoft JhengHei", "DFKai-SB", sans-serif;
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(255,255,255,.035), transparent 45%),
+    radial-gradient(ellipse at 80% 70%, rgba(255,255,255,.025), transparent 40%);
 }
 
-button { font-family: inherit; }
+button, input { font-family: inherit; }
 
 .container {
-  max-width: 1050px;
+  max-width: 950px;
   margin: auto;
 }
 
 header {
   text-align: center;
   margin-bottom: 30px;
+  position: relative;
 }
 
 h1 {
-  font-size: clamp(28px, 5vw, 40px);
-  letter-spacing: 3px;
-  margin-bottom: 8px;
+  font-size: clamp(30px, 6vw, 45px);
+  letter-spacing: 5px;
+  margin: 8px 0;
+  text-shadow: 1px 1px 0 rgba(255,255,255,.2);
 }
 
 .subtitle {
-  color: var(--muted);
-  font-size: 14px;
+  font-size: clamp(22px, 4vw, 30px);
+  letter-spacing: 5px;
+  margin: 5px 0 12px;
+  color: var(--yellow);
 }
 
-.decoration {
-  color: #e3b7a9;
-  font-size: 24px;
-  margin: 0 7px;
+.slogan {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.doodles {
+  max-width: 540px;
+  margin: 12px auto;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  color: var(--chalk);
+  font-size: 25px;
+  opacity: .9;
+}
+
+.doodle-person {
+  display: inline-block;
+  font-size: 28px;
+  transform: rotate(-8deg);
 }
 
 .panel {
-  background: white;
-  border: 2px solid var(--ink);
-  border-radius: 19px 16px 21px 17px;
+  border: 2px dashed rgba(255,253,240,.7);
+  border-radius: 14px 18px 13px 17px;
   padding: 23px;
-  margin-bottom: 23px;
-  box-shadow: 4px 5px 0 #eee9df;
+  margin-bottom: 22px;
+  background: rgba(255,255,255,.025);
 }
 
 h2 {
-  font-size: 20px;
+  font-size: 21px;
   margin: 0 0 8px;
+  letter-spacing: 2px;
 }
 
 .hint {
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.7;
   margin: 0 0 18px;
 }
 
 .upload-area {
   display: block;
-  border: 2px dashed #c6b69c;
-  border-radius: 15px;
-  padding: 30px 15px;
+  border: 2px dashed rgba(255,253,240,.7);
+  border-radius: 13px;
+  padding: 28px 15px;
   text-align: center;
-  background: #fffdf8;
   cursor: pointer;
+  background: rgba(255,255,255,.035);
   transition: .2s;
 }
 
 .upload-area:hover,
 .upload-area.dragover {
-  background: #fff8e7;
-  border-color: #95836a;
+  background: rgba(255,255,255,.12);
+  border-color: var(--yellow);
 }
 
 .upload-icon {
-  font-size: 34px;
-  margin-bottom: 8px;
+  font-size: 32px;
+  margin-bottom: 10px;
 }
 
 .upload-area strong {
   display: block;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .upload-area small {
@@ -119,13 +144,13 @@ h2 {
 }
 
 .count {
-  color: var(--muted);
   font-size: 14px;
+  color: var(--muted);
 }
 
 .count strong {
-  color: var(--ink);
-  font-size: 21px;
+  font-size: 23px;
+  color: var(--yellow);
 }
 
 .photo-grid {
@@ -135,27 +160,26 @@ h2 {
 }
 
 .photo-card {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: white;
-  padding: 7px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 10px;
+  padding: 6px;
   position: relative;
-  box-shadow: 2px 3px 0 #f1eee7;
+  background: rgba(255,255,255,.07);
 }
 
 .photo-card img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 7px;
   display: block;
+  border-radius: 6px;
 }
 
 .photo-number {
-  font-size: 12px;
   text-align: center;
-  color: var(--muted);
   padding: 7px 0 2px;
+  font-size: 12px;
+  color: var(--chalk);
 }
 
 .delete-btn {
@@ -164,291 +188,168 @@ h2 {
   right: 3px;
   width: 25px;
   height: 25px;
-  border: 1px solid var(--ink);
-  background: white;
+  border: 1px solid var(--green);
+  background: var(--chalk);
+  color: var(--green);
   border-radius: 50%;
   cursor: pointer;
 }
 
 .empty {
-  color: #aaa092;
+  color: var(--muted);
   text-align: center;
   padding: 24px 10px;
   grid-column: 1 / -1;
 }
 
-.main-btn {
-  background: var(--yellow);
-  border: 1.8px solid var(--ink);
-  border-radius: 12px;
-  padding: 12px 22px;
-  font-size: 15px;
-  font-weight: bold;
+.btn {
+  border: 1.5px solid var(--chalk);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--chalk);
+  padding: 11px 19px;
+  font-size: 14px;
   cursor: pointer;
-  box-shadow: 3px 4px 0 #e7deca;
   transition: .15s;
 }
 
-.main-btn:hover:not(:disabled) {
+.btn:hover:not(:disabled) {
+  background: rgba(255,255,255,.13);
   transform: translateY(-2px);
 }
 
-.main-btn:disabled {
-  opacity: .4;
-  cursor: not-allowed;
-  box-shadow: none;
+.btn.primary {
+  color: var(--green);
+  background: var(--yellow);
+  border-color: var(--yellow);
+  font-weight: bold;
 }
 
-.secondary-btn {
-  background: white;
+.btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
 }
 
 .clear-btn {
-  border: none;
   background: none;
-  color: #a17b6c;
-  cursor: pointer;
+  border: none;
+  color: #eacaca;
   text-decoration: underline;
+  cursor: pointer;
 }
 
 .center {
   text-align: center;
-  margin-top: 23px;
+  margin-top: 22px;
 }
 
-.result-grid {
+.status {
+  color: var(--yellow);
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.divider {
+  border: none;
+  border-top: 1px dashed rgba(255,255,255,.4);
+  margin: 22px 0;
+}
+
+.select-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 13px;
 }
 
-.group-card {
-  border: 1.5px solid var(--ink);
-  border-radius: 15px;
-  padding: 13px;
-  background: white;
+.select-card {
+  border: 1.5px solid rgba(255,255,255,.55);
+  border-radius: 11px;
+  padding: 7px;
+  background: rgba(255,255,255,.04);
   cursor: pointer;
   transition: .2s;
-  box-shadow: 2px 3px 0 #eee9df;
+  color: var(--chalk);
 }
 
-.group-card:hover {
+.select-card:hover {
+  background: rgba(255,255,255,.12);
   transform: translateY(-3px);
-  box-shadow: 4px 5px 0 #e9e1d4;
 }
 
-.group-title {
-  display: inline-block;
-  padding: 7px 13px;
-  background: var(--pink);
-  border-radius: 8px;
-  margin: 0 0 12px;
-  font-size: 16px;
+.select-card.selected {
+  border: 3px solid var(--yellow);
+  background: rgba(245,229,168,.13);
 }
 
-.group-card:nth-child(4n+2) .group-title {
-  background: var(--blue);
-}
-
-.group-card:nth-child(4n+3) .group-title {
-  background: var(--yellow);
-}
-
-.group-card:nth-child(4n) .group-title {
-  background: var(--green);
-}
-
-.members {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.member {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 5px;
-}
-
-.member img {
+.select-card img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: contain;
-  background: #faf9f5;
-  border-radius: 7px;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
-.solo {
-  background: #fff5df;
-  color: #98704f;
-  padding: 9px;
-  border-radius: 8px;
-  font-size: 12px;
-  margin-top: 10px;
-}
-
-.group-hint {
-  text-align: center;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 10px;
-}
-
-/* 放大檢視 */
-
-.modal,
-.presentation {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(35,35,35,.85);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-  padding: 18px;
-}
-
-.modal.show,
-.presentation.show {
-  display: flex;
-}
-
-.modal-content {
-  width: min(900px, 100%);
-  max-height: 95vh;
-  overflow: auto;
-  background: white;
-  border: 3px solid var(--ink);
-  border-radius: 20px;
-  padding: 22px;
-  position: relative;
-}
-
-.modal-title,
-.present-title {
-  text-align: center;
-  font-size: 25px;
-  margin: 5px 0 20px;
-}
-
-.modal-members {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.modal-members img {
+.select-card span {
   display: block;
-  width: 100%;
-  max-height: 68vh;
-  object-fit: contain;
-  background: #fafafa;
-  border-radius: 10px;
-}
-
-.close-modal {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--ink);
-  background: var(--pink);
-  border-radius: 50%;
-  font-size: 22px;
-  cursor: pointer;
-  z-index: 2;
-}
-
-/* 全螢幕展示 */
-
-.presentation {
-  background: #fffdf7;
-  color: var(--ink);
-  padding: 22px;
-  flex-direction: column;
-}
-
-.present-top {
-  width: 100%;
-  max-width: 1250px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.present-heading {
   text-align: center;
-  font-size: clamp(22px, 4vw, 34px);
+  padding: 8px 0 3px;
+  font-size: 13px;
+}
+
+.secret-box {
+  display: none;
+  text-align: center;
+  border: 2px dashed var(--yellow);
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 22px;
+  background: rgba(245,229,168,.07);
+}
+
+.secret-box.show { display: block; }
+
+.secret-box img {
+  display: block;
+  width: min(280px, 100%);
+  max-height: 340px;
+  object-fit: contain;
+  margin: 18px auto;
+  border: 2px solid var(--chalk);
+  border-radius: 10px;
+  background: white;
+  padding: 5px;
+}
+
+.secret-label {
+  color: var(--yellow);
+  font-size: 18px;
+  letter-spacing: 3px;
+}
+
+.secret-name {
+  font-size: 25px;
   margin: 12px 0;
 }
 
-.present-counter {
+.secret-note {
   color: var(--muted);
   font-size: 14px;
-}
-
-.present-images {
-  width: 100%;
-  max-width: 1250px;
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  align-items: center;
-  justify-items: center;
-}
-
-.present-images img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-height: 72vh;
-  object-fit: contain;
-  background: white;
-  border: 2px solid var(--line);
-  border-radius: 14px;
-  padding: 7px;
-}
-
-.present-bottom {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  padding: 15px 0 5px;
-  flex-wrap: wrap;
-}
-
-.present-bottom button {
-  min-width: 110px;
-}
-
-.present-note {
-  font-size: 13px;
-  color: #98704f;
-  text-align: center;
-  margin: 5px;
+  line-height: 1.8;
 }
 
 footer {
   text-align: center;
-  color: #aaa092;
+  color: var(--muted);
   font-size: 12px;
-  padding: 15px;
+  margin-top: 28px;
+  line-height: 2;
 }
 
 @media(max-width:550px) {
   .panel { padding: 15px; }
-  .result-grid { grid-template-columns: 1fr; }
-  .modal-members { gap: 7px; }
-  .present-images { gap: 7px; }
-  .presentation { padding: 10px; }
-  .present-bottom button { min-width: 90px; padding: 10px; }
+  .select-grid { grid-template-columns: repeat(3, 1fr); }
 }
 </style>
 </head>
@@ -458,172 +359,150 @@ footer {
 <div class="container">
 
 <header>
-  <h1>
-    <span class="decoration">✳</span>
-    小老師小學生
-    <span class="decoration">✳</span>
-  </h1>
-  <p class="subtitle">活動隨機分組 ｜ 認識新朋友 ♡</p>
+  <div class="doodles">
+    <span>☆</span>
+    <span class="doodle-person">♧</span>
+    <span>♡</span>
+    <span>✎</span>
+    <span>☼</span>
+  </div>
+
+  <h1>小老師小學生</h1>
+  <div class="subtitle">✦ 解優雜貨店 ✦</div>
+  <p class="slogan">一間販售秘密、善意與小小驚喜的雜貨店</p>
+
+  <div class="doodles">
+    <span>☁</span>
+    <span>✧</span>
+    <span class="doodle-person">♙</span>
+    <span>♡</span>
+    <span>☆</span>
+  </div>
 </header>
 
-<!-- 上傳區 -->
+<!-- 上傳參加者 -->
 
 <section class="panel">
 
-<h2>① 學生自我介紹</h2>
-<p class="hint">
-  每張圖片代表一位學生，可以一次上傳多張，也可以分批加入。
-</p>
+  <h2>① 登記雜貨店的夥伴</h2>
 
-<label class="upload-area" id="dropZone" for="fileInput">
-  <div class="upload-icon">🖍️</div>
-  <strong>點擊選擇圖片，或拖曳圖片到這裡</strong>
-  <small>支援 JPG、PNG、WEBP 等常見圖片格式</small>
-</label>
+  <p class="hint">
+    每張圖片代表一位參加者。每個人都會有一位專屬小學生，
+    也會成為另一位小學生的小老師。
+  </p>
 
-<input type="file" id="fileInput" accept="image/*" multiple>
+  <label class="upload-area" id="dropZone" for="fileInput">
+    <div class="upload-icon">✎ ☆ ♡</div>
+    <strong>點擊這裡加入參加者照片</strong>
+    <small>可以一次上傳多張，也可以分批加入</small>
+  </label>
 
-<div class="toolbar">
-  <div class="count">
-    目前收到 <strong id="count">0</strong> 位學生
+  <input type="file" id="fileInput" accept="image/*" multiple>
+
+  <div class="toolbar">
+    <div class="count">
+      已加入 <strong id="count">0</strong> 位夥伴
+    </div>
+
+    <button class="clear-btn" onclick="clearAll()">
+      清空全部
+    </button>
   </div>
-  <button class="clear-btn" onclick="clearAll()">
-    清空全部圖片
-  </button>
-</div>
 
-<div class="photo-grid" id="photoGrid">
-  <div class="empty">
-    還沒有圖片，請先加入學生的自我介紹吧！✿
+  <div class="photo-grid" id="photoGrid">
+    <div class="empty">目前還沒有夥伴加入 ♡</div>
   </div>
-</div>
 
-<div class="center">
-  <button class="main-btn" id="drawBtn" disabled onclick="drawGroups()">
-    ✦ 開始隨機配對 ✦
-  </button>
-</div>
+  <div class="center">
+    <button class="btn primary" id="drawBtn"
+      onclick="drawSecret()" disabled>
+      ✦ 開始秘密分配 ✦
+    </button>
+  </div>
+
+  <div class="status" id="status">
+    請至少加入兩位夥伴，才能開始遊戲。
+  </div>
 
 </section>
 
-<!-- 結果區 -->
+<!-- 秘密抽取 -->
 
-<section class="panel">
+<section class="panel" id="secretSection">
 
-<div class="toolbar">
-  <div>
-    <h2>② 今日配對結果</h2>
-    <p class="hint" style="margin:5px 0 0">
-      每組兩位同學，所有組別完整呈現。
-    </p>
+  <h2>② 小老師秘密抽取</h2>
+
+  <p class="hint">
+    請找到自己的照片，點選後再揭曉專屬小學生。
+    每個人只能查看自己的秘密！
+  </p>
+
+  <hr class="divider">
+
+  <div class="select-grid" id="selectGrid">
+    <div class="empty">完成分配後，這裡會出現秘密抽取名單。</div>
   </div>
 
-  <button class="main-btn secondary-btn" id="againBtn"
-    disabled onclick="drawGroups()">
-    ↻ 重新抽籤
-  </button>
-</div>
+  <div class="center">
+    <button class="btn primary" id="revealBtn"
+      onclick="revealSecret()" disabled>
+      ♡ 查看我的小學生 ♡
+    </button>
+  </div>
 
-<div id="results" class="empty">
-  配對結果會出現在這裡 ✿
-</div>
+  <div class="secret-box" id="secretBox">
 
-<div class="center">
-  <button class="main-btn" id="presentBtn"
-    disabled onclick="startPresentation()">
-    ⛶ 開啟全螢幕展示
-  </button>
-</div>
+    <div class="secret-label">✧ 你的專屬小學生是 ✧</div>
+
+    <img id="secretImage" src="" alt="專屬小學生">
+
+    <div class="secret-name" id="secretName">
+      小學生
+    </div>
+
+    <p class="secret-note">
+      恭喜你成為他的小老師！<br>
+      請偷偷關心他、幫助他，<br>
+      給他一點溫暖與驚喜 ♡
+    </p>
+
+    <button class="btn primary" onclick="finishSecret()">
+      ✓ 收好秘密，交給下一位
+    </button>
+
+  </div>
 
 </section>
 
 <footer>
-  用一點點隨機，認識一位新朋友 ♡
+  ☆ 不需要被發現的善意，才是最可愛的魔法 ☆<br>
+  解優雜貨店 · 今日秘密營業中
 </footer>
-
-</div>
-
-<!-- 單組放大視窗 -->
-
-<div class="modal" id="imageModal">
-  <div class="modal-content">
-
-    <button class="close-modal" id="closeModal">×</button>
-
-    <h2 class="modal-title" id="modalTitle">第 1 組</h2>
-
-    <div class="modal-members" id="modalMembers"></div>
-
-  </div>
-</div>
-
-<!-- 全螢幕逐組展示 -->
-
-<div class="presentation" id="presentation">
-
-  <div class="present-top">
-    <div class="present-counter" id="presentCounter">
-      第 1 組 / 共 1 組
-    </div>
-
-    <button class="main-btn secondary-btn"
-      onclick="closePresentation()">
-      ✕ 離開展示
-    </button>
-  </div>
-
-  <h2 class="present-heading" id="presentTitle">
-    第 1 組
-  </h2>
-
-  <div class="present-images" id="presentImages"></div>
-
-  <div class="present-note" id="presentNote"></div>
-
-  <div class="present-bottom">
-
-    <button class="main-btn secondary-btn"
-      id="prevBtn" onclick="changeGroup(-1)">
-      ← 上一組
-    </button>
-
-    <button class="main-btn"
-      id="nextBtn" onclick="changeGroup(1)">
-      下一組 →
-    </button>
-
-  </div>
-
-  <p class="hint" style="margin:5px 0">
-    也可以使用鍵盤 ← → 切換，ESC 離開
-  </p>
 
 </div>
 
 <script>
 
-// ===================================
-// 基本資料
-// ===================================
+// =====================================
+// 資料
+// =====================================
 
 let students = [];
-let groups = [];
-let currentGroup = 0;
+let assignments = [];
+let selectedStudent = null;
+let hasDrawn = false;
 
 const fileInput = document.getElementById("fileInput");
 const photoGrid = document.getElementById("photoGrid");
+const selectGrid = document.getElementById("selectGrid");
 const count = document.getElementById("count");
 const drawBtn = document.getElementById("drawBtn");
-const againBtn = document.getElementById("againBtn");
-const results = document.getElementById("results");
-const presentBtn = document.getElementById("presentBtn");
+const revealBtn = document.getElementById("revealBtn");
+const secretBox = document.getElementById("secretBox");
 
-const imageModal = document.getElementById("imageModal");
-const presentation = document.getElementById("presentation");
-
-// ===================================
+// =====================================
 // 上傳圖片
-// ===================================
+// =====================================
 
 function addFiles(files) {
 
@@ -641,7 +520,14 @@ function addFiles(files) {
         image: event.target.result
       });
 
+      hasDrawn = false;
+      assignments = [];
+      selectedStudent = null;
+
+      secretBox.classList.remove("show");
+
       showStudents();
+      showSelection();
 
     };
 
@@ -654,7 +540,6 @@ function addFiles(files) {
 fileInput.addEventListener("change", function() {
 
   addFiles(this.files);
-
   this.value = "";
 
 });
@@ -666,10 +551,8 @@ const dropZone = document.getElementById("dropZone");
 ["dragenter", "dragover"].forEach(type => {
 
   dropZone.addEventListener(type, event => {
-
     event.preventDefault();
     dropZone.classList.add("dragover");
-
   });
 
 });
@@ -677,34 +560,29 @@ const dropZone = document.getElementById("dropZone");
 ["dragleave", "drop"].forEach(type => {
 
   dropZone.addEventListener(type, event => {
-
     event.preventDefault();
     dropZone.classList.remove("dragover");
-
   });
 
 });
 
 dropZone.addEventListener("drop", event => {
-
   addFiles(event.dataTransfer.files);
-
 });
 
-// ===================================
-// 顯示已上傳圖片
-// ===================================
+// =====================================
+// 顯示上傳照片
+// =====================================
 
 function showStudents() {
 
   count.textContent = students.length;
-
   drawBtn.disabled = students.length < 2;
 
   if (students.length === 0) {
 
     photoGrid.innerHTML =
-      '<div class="empty">還沒有圖片，請先加入學生的自我介紹吧！</div>';
+      '<div class="empty">目前還沒有夥伴加入 ♡</div>';
 
     return;
 
@@ -722,19 +600,24 @@ function showStudents() {
 
     const number = document.createElement("div");
     number.className = "photo-number";
-    number.textContent = "學生 " + (index + 1);
+    number.textContent = "夥伴 " + (index + 1);
 
     const del = document.createElement("button");
     del.className = "delete-btn";
     del.textContent = "×";
-    del.title = "刪除這張圖片";
 
     del.onclick = function() {
 
       students = students.filter(s => s.id !== student.id);
 
-      clearResults();
+      assignments = [];
+      hasDrawn = false;
+      selectedStudent = null;
+
+      secretBox.classList.remove("show");
+
       showStudents();
+      showSelection();
 
     };
 
@@ -748,307 +631,191 @@ function showStudents() {
 
 }
 
-// ===================================
-// 隨機洗牌
-// ===================================
+// =====================================
+// 隨機分配
+// 使用 Sattolo 洗牌法
+// 每人不會抽到自己，每位小學生
+// 也只會被一位小老師抽中。
+// =====================================
 
-function shuffle(array) {
+function secretShuffle(array) {
 
-  let arr = [...array];
+  const result = [...array];
 
-  for (let i = arr.length - 1; i > 0; i--) {
+  for (let i = result.length - 1; i > 0; i--) {
 
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(Math.random() * i);
 
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+    [result[i], result[j]] = [result[j], result[i]];
 
   }
 
-  return arr;
+  return result;
 
 }
 
-// ===================================
-// 隨機配對
-// ===================================
-
-function drawGroups() {
+function drawSecret() {
 
   if (students.length < 2) return;
 
-  const mixed = shuffle(students);
+  const mixed = secretShuffle(students);
 
-  groups = [];
+  assignments = [];
 
-  for (let i = 0; i < mixed.length; i += 2) {
+  for (let i = 0; i < mixed.length; i++) {
 
-    groups.push(mixed.slice(i, i + 2));
-
-  }
-
-  showResults();
-
-}
-
-// ===================================
-// 顯示全部分組
-// ===================================
-
-function showResults() {
-
-  results.className = "result-grid";
-  results.innerHTML = "";
-
-  againBtn.disabled = false;
-  presentBtn.disabled = false;
-
-  groups.forEach((group, index) => {
-
-    const card = document.createElement("div");
-    card.className = "group-card";
-
-    const title = document.createElement("h3");
-    title.className = "group-title";
-    title.textContent = "第 " + (index + 1) + " 組";
-
-    const members = document.createElement("div");
-    members.className = "members";
-
-    group.forEach(student => {
-
-      const member = document.createElement("div");
-      member.className = "member";
-
-      const img = document.createElement("img");
-      img.src = student.image;
-      img.alt = "學生自我介紹";
-
-      member.appendChild(img);
-      members.appendChild(member);
-
+    assignments.push({
+      teacher: mixed[i],
+      student: mixed[(i + 1) % mixed.length]
     });
 
-    card.appendChild(title);
-    card.appendChild(members);
+  }
 
-    if (group.length === 1) {
+  hasDrawn = true;
+  selectedStudent = null;
 
-      const note = document.createElement("div");
-      note.className = "solo";
-      note.textContent = "本組尚缺一位夥伴 ♡";
+  secretBox.classList.remove("show");
 
-      card.appendChild(note);
+  showSelection();
 
-    }
-
-    const hint = document.createElement("div");
-    hint.className = "group-hint";
-    hint.textContent = "點擊查看大圖 ↗";
-
-    card.appendChild(hint);
-
-    results.appendChild(card);
-
-  });
+  document.getElementById("status").textContent =
+    "✦ 秘密分配完成！請每位小老師輪流抽取。";
 
 }
 
-// ===================================
-// 點擊單組放大
-// ===================================
+// =====================================
+// 顯示抽取名單
+// =====================================
 
-results.addEventListener("click", function(event) {
+function showSelection() {
 
-  const card = event.target.closest(".group-card");
+  selectGrid.innerHTML = "";
 
-  if (!card) return;
+  revealBtn.disabled = true;
 
-  const title = card.querySelector(".group-title");
-  const images = card.querySelectorAll(".member img");
+  if (!hasDrawn) {
 
-  document.getElementById("modalTitle").textContent =
-    title.textContent;
+    selectGrid.innerHTML =
+      '<div class="empty">完成秘密分配後，這裡才會開放抽取。</div>';
 
-  const modalMembers = document.getElementById("modalMembers");
+    return;
 
-  modalMembers.innerHTML = "";
-
-  images.forEach(image => {
-
-    const bigImage = document.createElement("img");
-    bigImage.src = image.src;
-
-    modalMembers.appendChild(bigImage);
-
-  });
-
-  imageModal.classList.add("show");
-
-});
-
-document.getElementById("closeModal").onclick = function() {
-
-  imageModal.classList.remove("show");
-
-};
-
-imageModal.addEventListener("click", function(event) {
-
-  if (event.target === imageModal) {
-    imageModal.classList.remove("show");
   }
 
-});
+  students.forEach((student, index) => {
 
-// ===================================
-// 全螢幕展示
-// ===================================
+    const card = document.createElement("button");
+    card.className = "select-card";
 
-async function startPresentation() {
-
-  if (groups.length === 0) return;
-
-  currentGroup = 0;
-
-  presentation.classList.add("show");
-
-  renderPresentation();
-
-  try {
-
-    if (!document.fullscreenElement) {
-      await presentation.requestFullscreen();
+    if (selectedStudent === student.id) {
+      card.classList.add("selected");
     }
-
-  } catch (error) {
-
-    // 若瀏覽器不允許全螢幕，
-    // 仍會以滿版展示視窗呈現。
-
-  }
-
-}
-
-function renderPresentation() {
-
-  const group = groups[currentGroup];
-
-  document.getElementById("presentCounter").textContent =
-    "第 " + (currentGroup + 1) +
-    " 組 / 共 " + groups.length + " 組";
-
-  document.getElementById("presentTitle").textContent =
-    "✳ 第 " + (currentGroup + 1) + " 組 ✳";
-
-  const images = document.getElementById("presentImages");
-
-  images.innerHTML = "";
-
-  group.forEach(student => {
 
     const img = document.createElement("img");
-
     img.src = student.image;
-    img.alt = "學生自我介紹";
 
-    images.appendChild(img);
+    const label = document.createElement("span");
+    label.textContent = "夥伴 " + (index + 1);
+
+    card.appendChild(img);
+    card.appendChild(label);
+
+    card.onclick = function() {
+
+      selectedStudent = student.id;
+
+      secretBox.classList.remove("show");
+
+      showSelection();
+
+      revealBtn.disabled = false;
+
+    };
+
+    selectGrid.appendChild(card);
 
   });
 
-  document.getElementById("presentNote").textContent =
-    group.length === 1
-    ? "本組尚缺一位夥伴 ♡"
-    : "一起認識新朋友！";
+}
 
-  document.getElementById("prevBtn").disabled =
-    currentGroup === 0;
+// =====================================
+// 揭曉專屬小學生
+// =====================================
 
-  document.getElementById("nextBtn").disabled =
-    currentGroup === groups.length - 1;
+function revealSecret() {
+
+  if (!selectedStudent || !hasDrawn) return;
+
+  const assignment = assignments.find(
+    item => item.teacher.id === selectedStudent
+  );
+
+  if (!assignment) return;
+
+  const target = assignment.student;
+
+  document.getElementById("secretImage").src =
+    target.image;
+
+  const targetIndex = students.findIndex(
+    item => item.id === target.id
+  );
+
+  document.getElementById("secretName").textContent =
+    "夥伴 " + (targetIndex + 1);
+
+  secretBox.classList.add("show");
+
+  secretBox.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 
 }
 
-// 切換組別
+// =====================================
+// 看完秘密，交給下一位
+// =====================================
 
-function changeGroup(direction) {
+function finishSecret() {
 
-  const next = currentGroup + direction;
+  selectedStudent = null;
 
-  if (next < 0 || next >= groups.length) return;
+  secretBox.classList.remove("show");
 
-  currentGroup = next;
+  revealBtn.disabled = true;
 
-  renderPresentation();
+  showSelection();
 
-}
-
-// 離開展示
-
-async function closePresentation() {
-
-  presentation.classList.remove("show");
-
-  if (document.fullscreenElement) {
-
-    try {
-      await document.exitFullscreen();
-    } catch (error) {}
-
-  }
+  window.scrollTo({
+    top: document.getElementById("secretSection").offsetTop - 20,
+    behavior: "smooth"
+  });
 
 }
 
-// ESC 離開，左右鍵切換
-
-document.addEventListener("keydown", function(event) {
-
-  if (presentation.classList.contains("show")) {
-
-    if (event.key === "ArrowRight") {
-      changeGroup(1);
-    }
-
-    if (event.key === "ArrowLeft") {
-      changeGroup(-1);
-    }
-
-    if (event.key === "Escape") {
-      closePresentation();
-    }
-
-  } else if (event.key === "Escape") {
-
-    imageModal.classList.remove("show");
-
-  }
-
-});
-
-// ===================================
-// 清除結果及資料
-// ===================================
-
-function clearResults() {
-
-  groups = [];
-
-  results.className = "empty";
-  results.textContent = "配對結果會出現在這裡 ✿";
-
-  againBtn.disabled = true;
-  presentBtn.disabled = true;
-
-  imageModal.classList.remove("show");
-  presentation.classList.remove("show");
-
-}
+// =====================================
+// 清空資料
+// =====================================
 
 function clearAll() {
 
+  if (!confirm("確定要清空所有照片與分配結果嗎？")) {
+    return;
+  }
+
   students = [];
+  assignments = [];
+  selectedStudent = null;
+  hasDrawn = false;
+
+  secretBox.classList.remove("show");
 
   showStudents();
-  clearResults();
+  showSelection();
+
+  document.getElementById("status").textContent =
+    "請至少加入兩位夥伴，才能開始遊戲。";
 
 }
 
