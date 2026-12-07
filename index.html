@@ -4,23 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>好朋友配對所</title>
+<title>小老師小學生｜活動分組</title>
 
 <style>
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+:root {
+  --ink: #514c45;
+  --muted: #928a7e;
+  --pink: #f7dddd;
+  --yellow: #f8edbb;
+  --blue: #dcecf4;
+  --green: #e3edda;
+  --line: #e8dfd2;
 }
 
 body {
   margin: 0;
-  padding: 25px 15px;
-  background: #f8f4e9;
-  color: #514c45;
+  padding: 25px 15px 50px;
+  background: #fff;
+  color: var(--ink);
   font-family: "Microsoft JhengHei", sans-serif;
 }
 
+button { font-family: inherit; }
+
 .container {
-  max-width: 950px;
+  max-width: 1050px;
   margin: auto;
 }
 
@@ -30,77 +40,107 @@ header {
 }
 
 h1 {
-  font-size: 36px;
+  font-size: clamp(28px, 5vw, 40px);
   letter-spacing: 3px;
+  margin-bottom: 8px;
 }
 
 .subtitle {
-  color: #918779;
+  color: var(--muted);
   font-size: 14px;
 }
 
+.decoration {
+  color: #e3b7a9;
+  font-size: 24px;
+  margin: 0 7px;
+}
+
 .panel {
-  background: #fffdf7;
-  border: 2px solid #514c45;
-  border-radius: 18px;
-  padding: 22px;
-  margin-bottom: 22px;
-  box-shadow: 4px 5px 0 #e8dfce;
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 19px 16px 21px 17px;
+  padding: 23px;
+  margin-bottom: 23px;
+  box-shadow: 4px 5px 0 #eee9df;
 }
 
 h2 {
   font-size: 20px;
-  margin-top: 0;
+  margin: 0 0 8px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 18px;
 }
 
 .upload-area {
-  border: 2px dashed #b9a98e;
-  border-radius: 14px;
+  display: block;
+  border: 2px dashed #c6b69c;
+  border-radius: 15px;
   padding: 30px 15px;
   text-align: center;
-  background: #fff9e9;
+  background: #fffdf8;
   cursor: pointer;
+  transition: .2s;
 }
 
-.upload-area:hover {
-  background: #fff0cc;
+.upload-area:hover,
+.upload-area.dragover {
+  background: #fff8e7;
+  border-color: #95836a;
 }
 
-.upload-area .emoji {
-  font-size: 35px;
+.upload-icon {
+  font-size: 34px;
+  margin-bottom: 8px;
 }
 
-.upload-area p {
-  margin-bottom: 5px;
+.upload-area strong {
+  display: block;
+  margin-bottom: 7px;
 }
 
 .upload-area small {
-  color: #918779;
+  color: var(--muted);
 }
 
-#fileInput {
-  display: none;
-}
+#fileInput { display: none; }
 
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   margin: 18px 0;
+}
+
+.count {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.count strong {
+  color: var(--ink);
+  font-size: 21px;
 }
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 13px;
 }
 
 .photo-card {
-  background: white;
-  border: 1px solid #e8dfce;
+  border: 1px solid var(--line);
   border-radius: 12px;
+  background: white;
   padding: 7px;
   position: relative;
+  box-shadow: 2px 3px 0 #f1eee7;
 }
 
 .photo-card img {
@@ -108,95 +148,114 @@ h2 {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 7px;
+  display: block;
 }
 
-.photo-name {
-  font-size: 11px;
-  padding: 5px 2px;
-  overflow-wrap: anywhere;
-  color: #82796e;
+.photo-number {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+  padding: 7px 0 2px;
 }
 
 .delete-btn {
   position: absolute;
   top: 3px;
   right: 3px;
-  border: 1px solid #514c45;
+  width: 25px;
+  height: 25px;
+  border: 1px solid var(--ink);
   background: white;
   border-radius: 50%;
   cursor: pointer;
-  width: 25px;
-  height: 25px;
 }
 
-button {
-  font-family: inherit;
+.empty {
+  color: #aaa092;
+  text-align: center;
+  padding: 24px 10px;
+  grid-column: 1 / -1;
 }
 
 .main-btn {
-  background: #f6e8a9;
-  border: 2px solid #514c45;
+  background: var(--yellow);
+  border: 1.8px solid var(--ink);
   border-radius: 12px;
-  padding: 12px 25px;
-  font-size: 16px;
+  padding: 12px 22px;
+  font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  box-shadow: 3px 4px 0 #ded1b7;
+  box-shadow: 3px 4px 0 #e7deca;
+  transition: .15s;
 }
 
-.main-btn:hover {
+.main-btn:hover:not(:disabled) {
   transform: translateY(-2px);
 }
 
 .main-btn:disabled {
-  opacity: 0.4;
+  opacity: .4;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
-.center {
-  text-align: center;
-  margin-top: 22px;
+.secondary-btn {
+  background: white;
 }
 
 .clear-btn {
-  background: none;
   border: none;
+  background: none;
   color: #a17b6c;
   cursor: pointer;
   text-decoration: underline;
 }
 
+.center {
+  text-align: center;
+  margin-top: 23px;
+}
+
 .result-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 16px;
 }
 
 .group-card {
-  border: 1.5px solid #514c45;
-  border-radius: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 15px;
   padding: 13px;
   background: white;
+  cursor: pointer;
+  transition: .2s;
+  box-shadow: 2px 3px 0 #eee9df;
+}
+
+.group-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 4px 5px 0 #e9e1d4;
 }
 
 .group-title {
   display: inline-block;
-  background: #f6d9d8;
   padding: 7px 13px;
+  background: var(--pink);
   border-radius: 8px;
   margin: 0 0 12px;
+  font-size: 16px;
 }
 
 .group-card:nth-child(4n+2) .group-title {
-  background: #dcecf3;
+  background: var(--blue);
 }
 
 .group-card:nth-child(4n+3) .group-title {
-  background: #f8edb8;
+  background: var(--yellow);
 }
 
 .group-card:nth-child(4n) .group-title {
-  background: #e1edda;
+  background: var(--green);
 }
 
 .members {
@@ -206,46 +265,190 @@ button {
 }
 
 .member {
-  border: 1px solid #e8dfce;
-  border-radius: 9px;
-  padding: 6px;
   min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 5px;
 }
 
 .member img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: contain;
-  background: #f5f1e8;
-  border-radius: 6px;
-}
-
-.member-name {
-  font-size: 11px;
-  text-align: center;
-  padding-top: 5px;
-  overflow-wrap: anywhere;
+  background: #faf9f5;
+  border-radius: 7px;
 }
 
 .solo {
-  background: #fff4df;
-  padding: 8px;
+  background: #fff5df;
+  color: #98704f;
+  padding: 9px;
   border-radius: 8px;
   font-size: 12px;
   margin-top: 10px;
-  color: #98704f;
 }
 
-.empty {
-  color: #aaa092;
+.group-hint {
   text-align: center;
-  padding: 20px;
-  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 10px;
 }
 
-@media(max-width: 500px) {
-  h1 { font-size: 27px; }
+/* 放大檢視 */
+
+.modal,
+.presentation {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(35,35,35,.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.modal.show,
+.presentation.show {
+  display: flex;
+}
+
+.modal-content {
+  width: min(900px, 100%);
+  max-height: 95vh;
+  overflow: auto;
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 22px;
+  position: relative;
+}
+
+.modal-title,
+.present-title {
+  text-align: center;
+  font-size: 25px;
+  margin: 5px 0 20px;
+}
+
+.modal-members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.modal-members img {
+  display: block;
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--ink);
+  background: var(--pink);
+  border-radius: 50%;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* 全螢幕展示 */
+
+.presentation {
+  background: #fffdf7;
+  color: var(--ink);
+  padding: 22px;
+  flex-direction: column;
+}
+
+.present-top {
+  width: 100%;
+  max-width: 1250px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.present-heading {
+  text-align: center;
+  font-size: clamp(22px, 4vw, 34px);
+  margin: 12px 0;
+}
+
+.present-counter {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.present-images {
+  width: 100%;
+  max-width: 1250px;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+  justify-items: center;
+}
+
+.present-images img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  background: white;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 7px;
+}
+
+.present-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0 5px;
+  flex-wrap: wrap;
+}
+
+.present-bottom button {
+  min-width: 110px;
+}
+
+.present-note {
+  font-size: 13px;
+  color: #98704f;
+  text-align: center;
+  margin: 5px;
+}
+
+footer {
+  text-align: center;
+  color: #aaa092;
+  font-size: 12px;
+  padding: 15px;
+}
+
+@media(max-width:550px) {
   .panel { padding: 15px; }
+  .result-grid { grid-template-columns: 1fr; }
+  .modal-members { gap: 7px; }
+  .present-images { gap: 7px; }
+  .presentation { padding: 10px; }
+  .present-bottom button { min-width: 90px; padding: 10px; }
 }
 </style>
 </head>
@@ -255,69 +458,68 @@ button {
 <div class="container">
 
 <header>
-  <h1>✳ 好朋友配對所 ✳</h1>
-  <p class="subtitle">
-    放進大家的自我介紹，抽出今天的兩人小隊 ♡
-  </p>
+  <h1>
+    <span class="decoration">✳</span>
+    小老師小學生
+    <span class="decoration">✳</span>
+  </h1>
+  <p class="subtitle">活動隨機分組 ｜ 認識新朋友 ♡</p>
 </header>
+
+<!-- 上傳區 -->
 
 <section class="panel">
 
 <h2>① 學生自我介紹</h2>
+<p class="hint">
+  每張圖片代表一位學生，可以一次上傳多張，也可以分批加入。
+</p>
 
-<label class="upload-area" for="fileInput">
-  <div class="emoji">🖍️</div>
-  <p><strong>點擊這裡上傳學生圖片</strong></p>
-  <small>可以一次選擇多張圖片</small>
+<label class="upload-area" id="dropZone" for="fileInput">
+  <div class="upload-icon">🖍️</div>
+  <strong>點擊選擇圖片，或拖曳圖片到這裡</strong>
+  <small>支援 JPG、PNG、WEBP 等常見圖片格式</small>
 </label>
 
-<input
-  type="file"
-  id="fileInput"
-  accept="image/*"
-  multiple
->
+<input type="file" id="fileInput" accept="image/*" multiple>
 
 <div class="toolbar">
-  <span>目前學生：<strong id="count">0</strong> 位</span>
+  <div class="count">
+    目前收到 <strong id="count">0</strong> 位學生
+  </div>
   <button class="clear-btn" onclick="clearAll()">
-    清空全部
+    清空全部圖片
   </button>
 </div>
 
 <div class="photo-grid" id="photoGrid">
   <div class="empty">
-    還沒有圖片，請先上傳學生自我介紹！
+    還沒有圖片，請先加入學生的自我介紹吧！✿
   </div>
 </div>
 
 <div class="center">
-  <button
-    class="main-btn"
-    id="drawBtn"
-    onclick="drawGroups()"
-    disabled
-  >
+  <button class="main-btn" id="drawBtn" disabled onclick="drawGroups()">
     ✦ 開始隨機配對 ✦
   </button>
 </div>
 
 </section>
 
+<!-- 結果區 -->
+
 <section class="panel">
 
 <div class="toolbar">
   <div>
     <h2>② 今日配對結果</h2>
-    <small>每組兩位同學，完整呈現所有組別。</small>
+    <p class="hint" style="margin:5px 0 0">
+      每組兩位同學，所有組別完整呈現。
+    </p>
   </div>
 
-  <button
-    class="main-btn"
-    id="againBtn"
-    onclick="drawGroups()"
-    disabled
-  >
+  <button class="main-btn secondary-btn" id="againBtn"
+    disabled onclick="drawGroups()">
     ↻ 重新抽籤
   </button>
 </div>
@@ -326,12 +528,87 @@ button {
   配對結果會出現在這裡 ✿
 </div>
 
+<div class="center">
+  <button class="main-btn" id="presentBtn"
+    disabled onclick="startPresentation()">
+    ⛶ 開啟全螢幕展示
+  </button>
+</div>
+
 </section>
+
+<footer>
+  用一點點隨機，認識一位新朋友 ♡
+</footer>
+
+</div>
+
+<!-- 單組放大視窗 -->
+
+<div class="modal" id="imageModal">
+  <div class="modal-content">
+
+    <button class="close-modal" id="closeModal">×</button>
+
+    <h2 class="modal-title" id="modalTitle">第 1 組</h2>
+
+    <div class="modal-members" id="modalMembers"></div>
+
+  </div>
+</div>
+
+<!-- 全螢幕逐組展示 -->
+
+<div class="presentation" id="presentation">
+
+  <div class="present-top">
+    <div class="present-counter" id="presentCounter">
+      第 1 組 / 共 1 組
+    </div>
+
+    <button class="main-btn secondary-btn"
+      onclick="closePresentation()">
+      ✕ 離開展示
+    </button>
+  </div>
+
+  <h2 class="present-heading" id="presentTitle">
+    第 1 組
+  </h2>
+
+  <div class="present-images" id="presentImages"></div>
+
+  <div class="present-note" id="presentNote"></div>
+
+  <div class="present-bottom">
+
+    <button class="main-btn secondary-btn"
+      id="prevBtn" onclick="changeGroup(-1)">
+      ← 上一組
+    </button>
+
+    <button class="main-btn"
+      id="nextBtn" onclick="changeGroup(1)">
+      下一組 →
+    </button>
+
+  </div>
+
+  <p class="hint" style="margin:5px 0">
+    也可以使用鍵盤 ← → 切換，ESC 離開
+  </p>
 
 </div>
 
 <script>
+
+// ===================================
+// 基本資料
+// ===================================
+
 let students = [];
+let groups = [];
+let currentGroup = 0;
 
 const fileInput = document.getElementById("fileInput");
 const photoGrid = document.getElementById("photoGrid");
@@ -339,15 +616,21 @@ const count = document.getElementById("count");
 const drawBtn = document.getElementById("drawBtn");
 const againBtn = document.getElementById("againBtn");
 const results = document.getElementById("results");
+const presentBtn = document.getElementById("presentBtn");
 
+const imageModal = document.getElementById("imageModal");
+const presentation = document.getElementById("presentation");
+
+// ===================================
 // 上傳圖片
-fileInput.addEventListener("change", function() {
+// ===================================
 
-  const files = Array.from(this.files);
+function addFiles(files) {
 
-  files.forEach(file => {
+  const imageFiles = Array.from(files)
+    .filter(file => file.type.startsWith("image/"));
 
-    if (!file.type.startsWith("image/")) return;
+  imageFiles.forEach(file => {
 
     const reader = new FileReader();
 
@@ -355,21 +638,63 @@ fileInput.addEventListener("change", function() {
 
       students.push({
         id: Date.now() + Math.random(),
-        name: file.name,
         image: event.target.result
       });
 
       showStudents();
+
     };
 
     reader.readAsDataURL(file);
 
   });
 
-  fileInput.value = "";
+}
+
+fileInput.addEventListener("change", function() {
+
+  addFiles(this.files);
+
+  this.value = "";
+
 });
 
-// 顯示學生圖片
+// 拖曳上傳
+
+const dropZone = document.getElementById("dropZone");
+
+["dragenter", "dragover"].forEach(type => {
+
+  dropZone.addEventListener(type, event => {
+
+    event.preventDefault();
+    dropZone.classList.add("dragover");
+
+  });
+
+});
+
+["dragleave", "drop"].forEach(type => {
+
+  dropZone.addEventListener(type, event => {
+
+    event.preventDefault();
+    dropZone.classList.remove("dragover");
+
+  });
+
+});
+
+dropZone.addEventListener("drop", event => {
+
+  addFiles(event.dataTransfer.files);
+
+});
+
+// ===================================
+// 顯示已上傳圖片
+// ===================================
+
 function showStudents() {
 
   count.textContent = students.length;
@@ -379,14 +704,15 @@ function showStudents() {
   if (students.length === 0) {
 
     photoGrid.innerHTML =
-      '<div class="empty">還沒有圖片，請先上傳！</div>';
+      '<div class="empty">還沒有圖片，請先加入學生的自我介紹吧！</div>';
 
     return;
+
   }
 
   photoGrid.innerHTML = "";
 
-  students.forEach(student => {
+  students.forEach((student, index) => {
 
     const card = document.createElement("div");
     card.className = "photo-card";
@@ -394,30 +720,38 @@ function showStudents() {
     const img = document.createElement("img");
     img.src = student.image;
 
-    const name = document.createElement("div");
-    name.className = "photo-name";
-    name.textContent = student.name;
+    const number = document.createElement("div");
+    number.className = "photo-number";
+    number.textContent = "學生 " + (index + 1);
 
     const del = document.createElement("button");
     del.className = "delete-btn";
     del.textContent = "×";
+    del.title = "刪除這張圖片";
 
     del.onclick = function() {
+
       students = students.filter(s => s.id !== student.id);
-      showStudents();
+
       clearResults();
+      showStudents();
+
     };
 
     card.appendChild(del);
     card.appendChild(img);
-    card.appendChild(name);
+    card.appendChild(number);
 
     photoGrid.appendChild(card);
 
   });
+
 }
 
+// ===================================
 // 隨機洗牌
+// ===================================
+
 function shuffle(array) {
 
   let arr = [...array];
@@ -431,16 +765,20 @@ function shuffle(array) {
   }
 
   return arr;
+
 }
 
-// 隨機分組
+// ===================================
+// 隨機配對
+// ===================================
+
 function drawGroups() {
 
   if (students.length < 2) return;
 
   const mixed = shuffle(students);
 
-  const groups = [];
+  groups = [];
 
   for (let i = 0; i < mixed.length; i += 2) {
 
@@ -448,17 +786,21 @@ function drawGroups() {
 
   }
 
-  showResults(groups);
+  showResults();
 
 }
 
-// 顯示所有組別
-function showResults(groups) {
+// ===================================
+// 顯示全部分組
+// ===================================
+
+function showResults() {
 
   results.className = "result-grid";
   results.innerHTML = "";
 
   againBtn.disabled = false;
+  presentBtn.disabled = false;
 
   groups.forEach((group, index) => {
 
@@ -479,14 +821,9 @@ function showResults(groups) {
 
       const img = document.createElement("img");
       img.src = student.image;
-
-      const name = document.createElement("div");
-      name.className = "member-name";
-      name.textContent = student.name;
+      img.alt = "學生自我介紹";
 
       member.appendChild(img);
-      member.appendChild(name);
-
       members.appendChild(member);
 
     });
@@ -504,23 +841,208 @@ function showResults(groups) {
 
     }
 
+    const hint = document.createElement("div");
+    hint.className = "group-hint";
+    hint.textContent = "點擊查看大圖 ↗";
+
+    card.appendChild(hint);
+
     results.appendChild(card);
 
   });
 
 }
 
-// 清空結果
+// ===================================
+// 點擊單組放大
+// ===================================
+
+results.addEventListener("click", function(event) {
+
+  const card = event.target.closest(".group-card");
+
+  if (!card) return;
+
+  const title = card.querySelector(".group-title");
+  const images = card.querySelectorAll(".member img");
+
+  document.getElementById("modalTitle").textContent =
+    title.textContent;
+
+  const modalMembers = document.getElementById("modalMembers");
+
+  modalMembers.innerHTML = "";
+
+  images.forEach(image => {
+
+    const bigImage = document.createElement("img");
+    bigImage.src = image.src;
+
+    modalMembers.appendChild(bigImage);
+
+  });
+
+  imageModal.classList.add("show");
+
+});
+
+document.getElementById("closeModal").onclick = function() {
+
+  imageModal.classList.remove("show");
+
+};
+
+imageModal.addEventListener("click", function(event) {
+
+  if (event.target === imageModal) {
+    imageModal.classList.remove("show");
+  }
+
+});
+
+// ===================================
+// 全螢幕展示
+// ===================================
+
+async function startPresentation() {
+
+  if (groups.length === 0) return;
+
+  currentGroup = 0;
+
+  presentation.classList.add("show");
+
+  renderPresentation();
+
+  try {
+
+    if (!document.fullscreenElement) {
+      await presentation.requestFullscreen();
+    }
+
+  } catch (error) {
+
+    // 若瀏覽器不允許全螢幕，
+    // 仍會以滿版展示視窗呈現。
+
+  }
+
+}
+
+function renderPresentation() {
+
+  const group = groups[currentGroup];
+
+  document.getElementById("presentCounter").textContent =
+    "第 " + (currentGroup + 1) +
+    " 組 / 共 " + groups.length + " 組";
+
+  document.getElementById("presentTitle").textContent =
+    "✳ 第 " + (currentGroup + 1) + " 組 ✳";
+
+  const images = document.getElementById("presentImages");
+
+  images.innerHTML = "";
+
+  group.forEach(student => {
+
+    const img = document.createElement("img");
+
+    img.src = student.image;
+    img.alt = "學生自我介紹";
+
+    images.appendChild(img);
+
+  });
+
+  document.getElementById("presentNote").textContent =
+    group.length === 1
+    ? "本組尚缺一位夥伴 ♡"
+    : "一起認識新朋友！";
+
+  document.getElementById("prevBtn").disabled =
+    currentGroup === 0;
+
+  document.getElementById("nextBtn").disabled =
+    currentGroup === groups.length - 1;
+
+}
+
+// 切換組別
+
+function changeGroup(direction) {
+
+  const next = currentGroup + direction;
+
+  if (next < 0 || next >= groups.length) return;
+
+  currentGroup = next;
+
+  renderPresentation();
+
+}
+
+// 離開展示
+
+async function closePresentation() {
+
+  presentation.classList.remove("show");
+
+  if (document.fullscreenElement) {
+
+    try {
+      await document.exitFullscreen();
+    } catch (error) {}
+
+  }
+
+}
+
+// ESC 離開，左右鍵切換
+
+document.addEventListener("keydown", function(event) {
+
+  if (presentation.classList.contains("show")) {
+
+    if (event.key === "ArrowRight") {
+      changeGroup(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      changeGroup(-1);
+    }
+
+    if (event.key === "Escape") {
+      closePresentation();
+    }
+
+  } else if (event.key === "Escape") {
+
+    imageModal.classList.remove("show");
+
+  }
+
+});
+
+// ===================================
+// 清除結果及資料
+// ===================================
+
 function clearResults() {
+
+  groups = [];
 
   results.className = "empty";
   results.textContent = "配對結果會出現在這裡 ✿";
 
   againBtn.disabled = true;
+  presentBtn.disabled = true;
+
+  imageModal.classList.remove("show");
+  presentation.classList.remove("show");
 
 }
 
-// 清空全部
 function clearAll() {
 
   students = [];
